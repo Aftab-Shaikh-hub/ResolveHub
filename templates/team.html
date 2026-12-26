@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Team</h1>
+<div class="panel scroll"><table><tr><th>Name</th><th>Role</th><th>Department</th><th>Open tasks</th><th>Done</th></tr>
+{% for u, open, done in rows %}<tr><td>{{ u.name }}</td><td>{{ u.role }}</td><td>{{ u.department }}</td><td>{{ open }}</td><td>{{ done }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Help assistant</h1>
+<form class="row"><input name="q" value="{{ q }}" placeholder="Describe your problem" required><button>Ask</button></form>
+{% for a in answers %}<div class="panel">{{ a }}</div>{% else %}{% if q %}<div class="panel">No quick fix found. <a href="{{ url_for('new') }}">Submit a complaint</a>.</div>{% endif %}{% endfor %}
+{% endblock %}

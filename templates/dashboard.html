@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Welcome, {{ current_user.name }}</h1>
+<div class="stats">{% for k, v in stats.items() %}<div class="panel">{{ k }}<b>{{ v }}</b></div>{% endfor %}</div>
+<div class="panel">
+  <h2>Complaints in the last 7 days</h2>
+  <svg viewBox="0 0 400 155">
+    <polyline points="{% for x, y, n, d in points %}{{ x }},{{ y }} {% endfor %}"/>
+    {% for x, y, n, d in points %}<circle cx="{{ x }}" cy="{{ y }}" r="3"/>
+    <text x="{{ x }}" y="{{ y - 7 }}">{{ n }}</text><text x="{{ x }}" y="150">{{ d }}</text>{% endfor %}
+  </svg>
+</div>
+<div class="panel">
+  <h2>Recent complaints</h2>
+  {% for c in items %}<p><a href="{{ url_for('detail', cid=c.id) }}">#{{ c.id }} {{ c.title }}</a> · {{ c.status }}</p>
+  {% else %}<p>No complaints yet.</p>{% endfor %}
+</div>
+{% endblock %}

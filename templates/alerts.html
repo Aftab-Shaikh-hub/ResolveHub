@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Alerts</h1>
+{% for e in items %}<div class="panel"><a href="{{ url_for('detail', cid=e.complaint_id) }}">Complaint #{{ e.complaint_id }}</a> · {{ e.author }}: {{ e.text }} <small>{{ e.created.strftime('%d %b %H:%M') }}</small></div>
+{% else %}<p>No alerts.</p>{% endfor %}
+{% endblock %}

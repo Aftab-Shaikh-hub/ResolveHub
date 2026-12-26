@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Attendance and leave</h1>
+<form method="post" class="row"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button name="action" value="checkin">Check in for today</button></form>
+<div class="panel">{% for d in days %}<p>{{ d.day }} at {{ d.time }}</p>{% else %}<p>No attendance yet.</p>{% endfor %}</div>
+<form method="post" class="row"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="date" name="start" required><input type="date" name="end" required><input name="reason" placeholder="Reason" required><button name="action" value="apply">Request leave</button></form>
+{% for x, approve in items %}<form method="post" class="panel row"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ x.id }}">
+<span>{{ x.user.name }}: {{ x.start }} to {{ x.end }} · {{ x.reason }} · {{ x.status }}</span>
+{% if approve and x.status == "Pending" %}<button name="action" value="Approved">Approve</button><button name="action" value="Rejected">Reject</button>{% endif %}</form>{% endfor %}
+{% endblock %}

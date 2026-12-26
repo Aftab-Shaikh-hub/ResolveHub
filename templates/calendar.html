@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ title }}</h1>
+<p class="row"><a href="{{ url_for('month_view', y=previous[0], m=previous[1]) }}">Previous</a><a href="{{ url_for('month_view', y=following[0], m=following[1]) }}">Next</a></p>
+<div class="panel scroll"><table><tr>{% for d in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}<th>{{ d }}</th>{% endfor %}</tr>
+{% for week in weeks %}<tr>{% for day, events in week %}<td>{{ day or "" }}{% for e in events %}<br><small>{{ e }}</small>{% endfor %}</td>{% endfor %}</tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>ResolveHub</h1>
+<form method="post" class="panel stack">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  {% if register %}<input name="name" placeholder="Name" required>{% endif %}
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <button>{{ "Create account" if register else "Log in" }}</button>
+</form>
+<a href="{{ url_for('login' if register else 'register') }}">{{ "Back to log in" if register else "Create an account" }}</a>
+{% endblock %}

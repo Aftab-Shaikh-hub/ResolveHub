@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Clients</h1>
+<form method="post" class="row"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input name="name" placeholder="Client name" required><input type="email" name="email" placeholder="Email"><button>Add client</button></form>
+{% for c in items %}<div class="panel">{{ c.name }} · {{ c.email }}</div>{% else %}<p>No clients yet.</p>{% endfor %}
+{% endblock %}

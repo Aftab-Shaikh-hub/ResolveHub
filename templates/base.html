@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResolveHub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ 'app' if current_user.is_authenticated }}">
+  {% if current_user.is_authenticated %}
+  <aside>
+    <strong>ResolveHub</strong>
+    <a href="{{ url_for('dashboard') }}">Overview</a>
+    <a href="{{ url_for('complaints') }}">Complaints</a>
+    <a href="{{ url_for('new') }}">New complaint</a>
+    <a href="{{ url_for('tasks') }}">Tasks</a>
+    <a href="{{ url_for('projects') }}">Projects</a>
+    <a href="{{ url_for('month_view') }}">Calendar</a>
+    <a href="{{ url_for('alerts') }}">Alerts</a>
+    <a href="{{ url_for('leave') }}">Attendance and leave</a>
+    <a href="{{ url_for('announcements') }}">Announcements</a>
+    <a href="{{ url_for('help_page') }}">Help</a>
+    <a href="{{ url_for('profile') }}">Profile</a>
+    <a href="{{ url_for('qr') }}">QR code</a>
+    {% if current_user.role != 'employee' %}<a href="{{ url_for('clients') }}">Clients</a>
+    <a href="{{ url_for('team') }}">Team</a>{% endif %}
+    {% if current_user.role == 'admin' %}<a href="{{ url_for('users') }}">Users</a>{% endif %}
+    <button type="button" onclick="theme()">Dark mode</button>
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button>Log out {{ current_user.name }}</button>
+    </form>
+  </aside>
+  {% endif %}
+  <main>
+    {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <script>
+    if (localStorage.getItem("dark")) document.body.classList.add("dark");
+    function theme() {
+      localStorage.setItem("dark", document.body.classList.toggle("dark") ? "1" : "");
+    }
+  </script>
+</body>
+</html>
